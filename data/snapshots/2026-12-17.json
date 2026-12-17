@@ -1,0 +1,514 @@
+{
+  "category_name": "Vitamin C Skincare (Demo Seed)",
+  "generated_at": "2026-12-17T17:45:53.441497+00:00",
+  "analysis_mode": "demo_seed",
+  "benchmarks": {
+    "sku_count": 10,
+    "median_price": 624.0,
+    "p25_price": 511.5,
+    "p75_price": 736.5,
+    "avg_discount_pct": 18.7,
+    "avg_image_count": 5.4,
+    "avg_title_chars": 56.1,
+    "avg_word_count": 24.8,
+    "top_title_keywords": [
+      {
+        "keyword": "vitamin",
+        "count": 10
+      },
+      {
+        "keyword": "serum",
+        "count": 9
+      },
+      {
+        "keyword": "30ml",
+        "count": 9
+      },
+      {
+        "keyword": "10%",
+        "count": 3
+      },
+      {
+        "keyword": "ferulic",
+        "count": 2
+      },
+      {
+        "keyword": "acid",
+        "count": 2
+      },
+      {
+        "keyword": "brightening",
+        "count": 2
+      },
+      {
+        "keyword": "dropper",
+        "count": 2
+      },
+      {
+        "keyword": "glowlab",
+        "count": 1
+      },
+      {
+        "keyword": "15%",
+        "count": 1
+      },
+      {
+        "keyword": "dermapure",
+        "count": 1
+      },
+      {
+        "keyword": "glow",
+        "count": 1
+      }
+    ],
+    "creative_tag_counts": [
+      {
+        "tag": "studio_hero",
+        "count": 10
+      },
+      {
+        "tag": "ingredient_callout",
+        "count": 9
+      },
+      {
+        "tag": "how_to_use",
+        "count": 7
+      },
+      {
+        "tag": "before_after_or_social_proof",
+        "count": 5
+      },
+      {
+        "tag": "comparison_chart",
+        "count": 2
+      }
+    ],
+    "category_directives": [
+      "Gallery standard: Top tracked listings average 5.4 images. Aim for at least 5 slides mixing studio hero, key ingredients, and usage proof.",
+      "Title pattern: Average length is 56 characters. Front-load high-frequency tokens (vitamin, serum, 30ml, 10%) before mobile truncation around 60–70 chars.",
+      "Description depth: Leaders average 25 words. Include explicit skin/use-case fit, key actives/specs, and a short 'How to use' block.",
+      "Pricing sweet spot: Middle 50% of listings sit between 512 and 736 (median 624), with an average visible discount of 18.7%."
+    ]
+  },
+  "changes": [
+    {
+      "sku_id": "dermapure-vitc-15",
+      "title": "DermaPure 15% Vitamin C Brightening Serum with E + Ferulic, 30ml",
+      "change_type": "price_drop",
+      "old_value": "749",
+      "new_value": "699",
+      "delta_pct": -6.7
+    },
+    {
+      "sku_id": "clearco-vitc-mini",
+      "title": "ClearCo Vitamin C Dropper Serum 15ml",
+      "change_type": "stock_out",
+      "old_value": "In Stock",
+      "new_value": "Out of Stock",
+      "delta_pct": null
+    },
+    {
+      "sku_id": "glowlab-vitc-10",
+      "title": "GlowLab 10% Vitamin C Face Serum with Ferulic Acid, 30ml",
+      "change_type": "image_change",
+      "old_value": "5",
+      "new_value": "6",
+      "delta_pct": null
+    }
+  ],
+  "products": [
+    {
+      "sku_id": "glowlab-vitc-10",
+      "source_store": "GlowLab D2C",
+      "source_url": "https://example.com/products/glowlab-vitc-10",
+      "captured_at": "2026-12-17",
+      "rank": 1,
+      "title": "GlowLab 10% Vitamin C Face Serum with Ferulic Acid, 30ml",
+      "vendor": "GlowLab D2C",
+      "product_type": "Face Serum",
+      "price": 599.0,
+      "mrp": 749.0,
+      "discount_pct": 20.0,
+      "currency": "INR",
+      "in_stock": true,
+      "rating": 4.5,
+      "review_count": 412,
+      "extraction_method": "shopify_json",
+      "description_text": "Brightening Vitamin C serum with 10% ethyl ascorbic acid and ferulic acid. Dermatologist tested, fragrance-free, and suitable for sensitive skin. How to use: apply 3-4 drops daily before SPF for visible dark spots reduction.",
+      "word_count": 34,
+      "image_count": 6,
+      "image_urls": [],
+      "tags": [
+        "vitamin c",
+        "serum",
+        "skincare"
+      ],
+      "creative_tags": [
+        "studio_hero",
+        "ingredient_callout",
+        "how_to_use",
+        "before_after_or_social_proof"
+      ],
+      "score": 85,
+      "directives": {
+        "creative": "Solid gallery (6 images). Test adding a side-by-side comparison or texture/scale close-up slide to lift conversion.",
+        "title": "Well-structured title (56 chars) covering top category terms.",
+        "description": "Thin copy (34 words vs. 25 avg). Expand with scannable bullets covering benefits, suitability, and usage.",
+        "pricing": "Positioned near category median (-4.0%) with 20.0% visible discount."
+      }
+    },
+    {
+      "sku_id": "dermapure-vitc-15",
+      "source_store": "DermaPure",
+      "source_url": "https://example.com/products/dermapure-vitc-15",
+      "captured_at": "2026-12-17",
+      "rank": 2,
+      "title": "DermaPure 15% Vitamin C Brightening Serum with E + Ferulic, 30ml",
+      "vendor": "DermaPure",
+      "product_type": "Face Serum",
+      "price": 699.0,
+      "mrp": 899.0,
+      "discount_pct": 22.2,
+      "currency": "INR",
+      "in_stock": true,
+      "rating": 4.6,
+      "review_count": 890,
+      "extraction_method": "json_ld",
+      "description_text": "Clinically tested 15% Vitamin C face serum targeting dullness and dark spots. Non-comedogenic, vegan, cruelty-free, and paraben-free formula with Vitamin E. How to use: press gently onto clean skin every morning and layer SPF.",
+      "word_count": 34,
+      "image_count": 7,
+      "image_urls": [],
+      "tags": [
+        "vitamin c",
+        "serum",
+        "skincare"
+      ],
+      "creative_tags": [
+        "studio_hero",
+        "ingredient_callout",
+        "how_to_use",
+        "before_after_or_social_proof",
+        "comparison_chart"
+      ],
+      "score": 88,
+      "directives": {
+        "creative": "Strong gallery depth (7 images). Audit slide 2–3 readability on mobile.",
+        "title": "Good length (64 chars), but missing common category keywords: 10%, acid.",
+        "description": "Thin copy (34 words vs. 25 avg). Expand with scannable bullets covering benefits, suitability, and usage.",
+        "pricing": "Positioned near category median (+12.0%) with 22.2% visible discount."
+      }
+    },
+    {
+      "sku_id": "lumiskn-c-20",
+      "source_store": "LumiSkn",
+      "source_url": "https://example.com/products/lumiskn-c-20",
+      "captured_at": "2026-12-17",
+      "rank": 3,
+      "title": "LumiSkn 20% Vitamin C Glow Serum 30ml",
+      "vendor": "LumiSkn",
+      "product_type": "Face Serum",
+      "price": 499.0,
+      "mrp": 699.0,
+      "discount_pct": 28.6,
+      "currency": "INR",
+      "in_stock": true,
+      "rating": 4.1,
+      "review_count": 155,
+      "extraction_method": "opengraph_meta",
+      "description_text": "Lightweight daily glow serum with 20% Vitamin C to help brighten uneven skin tone.",
+      "word_count": 14,
+      "image_count": 4,
+      "image_urls": [],
+      "tags": [
+        "vitamin c",
+        "serum",
+        "skincare"
+      ],
+      "creative_tags": [
+        "studio_hero",
+        "ingredient_callout"
+      ],
+      "score": 58,
+      "directives": {
+        "creative": "Only 4 images vs. 5.4 category avg. Add ingredient/spec callout and usage-step infographics.",
+        "title": "Short title (37 chars). Add core attribute/size tokens such as 10%, ferulic, acid.",
+        "description": "Thin copy (14 words vs. 25 avg). Expand with scannable bullets covering benefits, suitability, and usage.",
+        "pricing": "Budget tier (-20.0% vs. median). Highlight value-per-ml or bundle upsells to protect margin."
+      }
+    },
+    {
+      "sku_id": "botanica-vitc-ha",
+      "source_store": "Botanica Co",
+      "source_url": "https://example.com/products/botanica-vitc-ha",
+      "captured_at": "2026-12-17",
+      "rank": 4,
+      "title": "Botanica Co Vitamin C + Hyaluronic Acid Serum for Glowing Skin, 30ml",
+      "vendor": "Botanica Co",
+      "product_type": "Face Serum",
+      "price": 849.0,
+      "mrp": 849.0,
+      "discount_pct": 0.0,
+      "currency": "INR",
+      "in_stock": true,
+      "rating": 4.4,
+      "review_count": 310,
+      "extraction_method": "shopify_json",
+      "description_text": "Botanical Vitamin C paired with hyaluronic acid for deep hydration and radiance. Fragrance-free, vegan, cruelty-free. Ideal for dry to combination skin. Apply mornings before moisturizer and sunscreen.",
+      "word_count": 27,
+      "image_count": 5,
+      "image_urls": [],
+      "tags": [
+        "vitamin c",
+        "serum",
+        "skincare"
+      ],
+      "creative_tags": [
+        "studio_hero",
+        "ingredient_callout",
+        "how_to_use"
+      ],
+      "score": 77,
+      "directives": {
+        "creative": "Solid gallery (5 images). Test adding a side-by-side comparison or texture/scale close-up slide to lift conversion.",
+        "title": "Good length (68 chars), but missing common category keywords: 10%, ferulic.",
+        "description": "Thin copy (27 words vs. 25 avg). Expand with scannable bullets covering benefits, suitability, and usage.",
+        "pricing": "Premium tier (+36.1% vs. median). Ensure creatives justify price gap via proof/clinical claims."
+      }
+    },
+    {
+      "sku_id": "novaskin-vitc-10",
+      "source_store": "NovaSkin",
+      "source_url": "https://example.com/products/novaskin-vitc-10",
+      "captured_at": "2026-12-17",
+      "rank": 5,
+      "title": "NovaSkin 10% Vitamin C & Niacinamide Daily Face Serum for Dark Spots and Uneven Tone, 30ml with Dropper",
+      "vendor": "NovaSkin",
+      "product_type": "Face Serum",
+      "price": 449.0,
+      "mrp": 599.0,
+      "discount_pct": 25.0,
+      "currency": "INR",
+      "in_stock": true,
+      "rating": 4.3,
+      "review_count": 624,
+      "extraction_method": "json_ld",
+      "description_text": "Dual-active brightening formula combining 10% Vitamin C and 5% Niacinamide. Dermatologist tested and paraben-free. Targets dark spots, pores, and dullness. How to use: 3 drops AM/PM.",
+      "word_count": 26,
+      "image_count": 6,
+      "image_urls": [],
+      "tags": [
+        "vitamin c",
+        "serum",
+        "skincare"
+      ],
+      "creative_tags": [
+        "studio_hero",
+        "ingredient_callout",
+        "how_to_use",
+        "before_after_or_social_proof"
+      ],
+      "score": 73,
+      "directives": {
+        "creative": "Solid gallery (6 images). Test adding a side-by-side comparison or texture/scale close-up slide to lift conversion.",
+        "title": "Long title (103 chars) risks mobile truncation. Move key benefit + size into first 65 chars.",
+        "description": "Thin copy (26 words vs. 25 avg). Expand with scannable bullets covering benefits, suitability, and usage.",
+        "pricing": "Budget tier (-28.0% vs. median). Highlight value-per-ml or bundle upsells to protect margin."
+      }
+    },
+    {
+      "sku_id": "aurelia-vitc-pro",
+      "source_store": "Aurelia Lab",
+      "source_url": "https://example.com/products/aurelia-vitc-pro",
+      "captured_at": "2026-12-17",
+      "rank": 6,
+      "title": "Aurelia Lab Encapsulated Vitamin C Serum, 30ml",
+      "vendor": "Aurelia Lab",
+      "product_type": "Face Serum",
+      "price": 1199.0,
+      "mrp": 1399.0,
+      "discount_pct": 14.3,
+      "currency": "INR",
+      "in_stock": true,
+      "rating": 4.8,
+      "review_count": 1205,
+      "extraction_method": "next_data",
+      "description_text": "Stabilized encapsulated Vitamin C serum engineered for sensitive skin with zero irritation. Clinically tested, dermatologist tested, non-comedogenic, fragrance-free, vegan. Proven dark spots fading and glow results in 4 weeks with SPF pairing.",
+      "word_count": 32,
+      "image_count": 8,
+      "image_urls": [],
+      "tags": [
+        "vitamin c",
+        "serum",
+        "skincare"
+      ],
+      "creative_tags": [
+        "studio_hero",
+        "ingredient_callout",
+        "how_to_use",
+        "before_after_or_social_proof",
+        "comparison_chart"
+      ],
+      "score": 88,
+      "directives": {
+        "creative": "Strong gallery depth (8 images). Audit slide 2–3 readability on mobile.",
+        "title": "Good length (46 chars), but missing common category keywords: 10%, ferulic, acid.",
+        "description": "Thin copy (32 words vs. 25 avg). Expand with scannable bullets covering benefits, suitability, and usage.",
+        "pricing": "Premium tier (+92.1% vs. median). Ensure creatives justify price gap via proof/clinical claims."
+      }
+    },
+    {
+      "sku_id": "clearco-vitc-mini",
+      "source_store": "ClearCo",
+      "source_url": "https://example.com/products/clearco-vitc-mini",
+      "captured_at": "2026-12-17",
+      "rank": 7,
+      "title": "ClearCo Vitamin C Dropper Serum 15ml",
+      "vendor": "ClearCo",
+      "product_type": "Face Serum",
+      "price": 329.0,
+      "mrp": 399.0,
+      "discount_pct": 17.5,
+      "currency": "INR",
+      "in_stock": false,
+      "rating": 3.9,
+      "review_count": 88,
+      "extraction_method": "shopify_json",
+      "description_text": "Compact travel-size Vitamin C serum for daily skin brightening.",
+      "word_count": 9,
+      "image_count": 3,
+      "image_urls": [],
+      "tags": [
+        "vitamin c",
+        "serum",
+        "skincare"
+      ],
+      "creative_tags": [
+        "studio_hero"
+      ],
+      "score": 36,
+      "directives": {
+        "creative": "Only 3 images vs. 5.4 category avg. Add ingredient/spec callout and usage-step infographics.",
+        "title": "Short title (36 chars). Add core attribute/size tokens such as 30ml, 10%, ferulic.",
+        "description": "Thin copy (9 words vs. 25 avg). Expand with scannable bullets covering benefits, suitability, and usage.",
+        "pricing": "Budget tier (-47.3% vs. median). Highlight value-per-ml or bundle upsells to protect margin."
+      }
+    },
+    {
+      "sku_id": "velvet-vitc-niac",
+      "source_store": "VelvetCare",
+      "source_url": "https://example.com/products/velvet-vitc-niac",
+      "captured_at": "2026-12-17",
+      "rank": 8,
+      "title": "VelvetCare 10% Vitamin C Serum with Kakadu Plum, 30ml",
+      "vendor": "VelvetCare",
+      "product_type": "Face Serum",
+      "price": 649.0,
+      "mrp": 799.0,
+      "discount_pct": 18.8,
+      "currency": "INR",
+      "in_stock": true,
+      "rating": 4.2,
+      "review_count": 240,
+      "extraction_method": "json_ld",
+      "description_text": "Antioxidant-rich Kakadu Plum Vitamin C serum formulated to brighten dull skin and soften early fine lines. Cruelty-free and paraben-free. How to use: apply 4 drops on cleansed face.",
+      "word_count": 28,
+      "image_count": 5,
+      "image_urls": [],
+      "tags": [
+        "vitamin c",
+        "serum",
+        "skincare"
+      ],
+      "creative_tags": [
+        "studio_hero",
+        "ingredient_callout",
+        "how_to_use"
+      ],
+      "score": 79,
+      "directives": {
+        "creative": "Solid gallery (5 images). Test adding a side-by-side comparison or texture/scale close-up slide to lift conversion.",
+        "title": "Good length (53 chars), but missing common category keywords: ferulic, acid.",
+        "description": "Thin copy (28 words vs. 25 avg). Expand with scannable bullets covering benefits, suitability, and usage.",
+        "pricing": "Positioned near category median (+4.0%) with 18.8% visible discount."
+      }
+    },
+    {
+      "sku_id": "zenith-vitc-e",
+      "source_store": "Zenith Skin",
+      "source_url": "https://example.com/products/zenith-vitc-e",
+      "captured_at": "2026-12-17",
+      "rank": 9,
+      "title": "Zenith Skin Vitamin C + E Radiance Booster Serum, 30ml",
+      "vendor": "Zenith Skin",
+      "product_type": "Face Serum",
+      "price": 749.0,
+      "mrp": 999.0,
+      "discount_pct": 25.0,
+      "currency": "INR",
+      "in_stock": true,
+      "rating": 4.5,
+      "review_count": 518,
+      "extraction_method": "shopify_json",
+      "description_text": "Synergistic Vitamin C + E serum designed to defend against oxidative stress and revive tired skin. Dermatologist tested, suitable for sensitive skin, fragrance-free. Follow with broad-spectrum SPF.",
+      "word_count": 27,
+      "image_count": 6,
+      "image_urls": [],
+      "tags": [
+        "vitamin c",
+        "serum",
+        "skincare"
+      ],
+      "creative_tags": [
+        "studio_hero",
+        "ingredient_callout",
+        "how_to_use",
+        "before_after_or_social_proof"
+      ],
+      "score": 83,
+      "directives": {
+        "creative": "Solid gallery (6 images). Test adding a side-by-side comparison or texture/scale close-up slide to lift conversion.",
+        "title": "Good length (54 chars), but missing common category keywords: 10%, ferulic, acid.",
+        "description": "Thin copy (27 words vs. 25 avg). Expand with scannable bullets covering benefits, suitability, and usage.",
+        "pricing": "Premium tier (+20.0% vs. median). Ensure creatives justify price gap via proof/clinical claims."
+      }
+    },
+    {
+      "sku_id": "solace-vitc-12",
+      "source_store": "Solace D2C",
+      "source_url": "https://example.com/products/solace-vitc-12",
+      "captured_at": "2026-12-17",
+      "rank": 10,
+      "title": "Solace 12% Vitamin C Brightening Drops, 30ml",
+      "vendor": "Solace D2C",
+      "product_type": "Face Serum",
+      "price": 549.0,
+      "mrp": 649.0,
+      "discount_pct": 15.4,
+      "currency": "INR",
+      "in_stock": true,
+      "rating": 4.0,
+      "review_count": 179,
+      "extraction_method": "opengraph_meta",
+      "description_text": "Daily 12% Vitamin C drops to support even skin tone and natural glow. Vegan and cruelty-free formula.",
+      "word_count": 17,
+      "image_count": 4,
+      "image_urls": [],
+      "tags": [
+        "vitamin c",
+        "serum",
+        "skincare"
+      ],
+      "creative_tags": [
+        "studio_hero",
+        "ingredient_callout"
+      ],
+      "score": 60,
+      "directives": {
+        "creative": "Only 4 images vs. 5.4 category avg. Add ingredient/spec callout and usage-step infographics.",
+        "title": "Good length (44 chars), but missing common category keywords: serum, 10%, ferulic.",
+        "description": "Thin copy (17 words vs. 25 avg). Expand with scannable bullets covering benefits, suitability, and usage.",
+        "pricing": "Positioned near category median (-12.0%) with 15.4% visible discount."
+      }
+    }
+  ]
+}

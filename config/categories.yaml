@@ -1,0 +1,28 @@
+category_name: "Vitamin C Skincare (Multi-Platform Benchmark)"
+currency: "INR"
+max_products_per_store: 15
+request_delay_seconds: 1.5
+use_crawl4ai_fallback: true
+
+# 1. Shopify D2C storefronts (fastest bulk crawl via /products.json)
+stores:
+  - name: "Example Shopify Store"
+    domain: "example-skincare-a.com"
+    platform: "shopify"
+    keywords: ["vitamin c", "serum", "niacinamide", "glow"]
+
+# 2. Universal non-Shopify product URLs (WooCommerce, Magento, custom D2C, etc.)
+# Uses layered free extraction: JSON-LD -> OpenGraph -> __NEXT_DATA__ -> Crawl4AI
+generic_products: []
+# Example:
+#   - name: "Example D2C Brand"
+#     url: "https://example-brand.com/products/vitamin-c-serum"
+
+# 3. Optional sitemap auto-discovery for non-Shopify stores
+sitemaps: []
+# Example:
+#   - name: "Example WooCommerce Brand"
+#     sitemap_url: "https://example-woo-store.com/product-sitemap.xml"
+#     url_contains: "/product/"
+#     keywords: ["vitamin-c", "serum"]
+#     max_urls: 10

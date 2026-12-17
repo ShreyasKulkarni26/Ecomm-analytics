@@ -1,0 +1,52 @@
+[
+  {
+    "run_date": "2026-12-05",
+    "sku_count": 10,
+    "median_price": 675.0,
+    "p25_price": 553.5,
+    "p75_price": 796.5,
+    "avg_discount_pct": 16.5,
+    "avg_image_count": 4.9,
+    "changes_count": 1
+  },
+  {
+    "run_date": "2026-12-08",
+    "sku_count": 10,
+    "median_price": 660.0,
+    "p25_price": 541.2,
+    "p75_price": 778.8,
+    "avg_discount_pct": 17.8,
+    "avg_image_count": 5.0,
+    "changes_count": 1
+  },
+  {
+    "run_date": "2026-12-11",
+    "sku_count": 10,
+    "median_price": 649.0,
+    "p25_price": 532.18,
+    "p75_price": 765.82,
+    "avg_discount_pct": 18.2,
+    "avg_image_count": 5.1,
+    "changes_count": 1
+  },
+  {
+    "run_date": "2026-12-14",
+    "sku_count": 10,
+    "median_price": 639.0,
+    "p25_price": 523.98,
+    "p75_price": 754.02,
+    "avg_discount_pct": 19.0,
+    "avg_image_count": 5.2,
+    "changes_count": 1
+  },
+  {
+    "run_date": "2026-12-17",
+    "sku_count": 10,
+    "median_price": 624.0,
+    "p25_price": 511.68,
+    "p75_price": 736.32,
+    "avg_discount_pct": 18.7,
+    "avg_image_count": 5.4,
+    "changes_count": 3
+  }
+]
