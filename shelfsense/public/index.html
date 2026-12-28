@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShelfSense — Your product, benchmarked</title>
+  <meta name="description" content="Tell ShelfSense your product. We automatically discover comparable public listings and build your personalised pricing, creative and copy dashboard." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="9" height="9" rx="2" fill="#d96b43"/><rect x="13" y="2" width="9" height="9" rx="2" fill="#e09f3e"/><rect x="2" y="13" width="9" height="9" rx="2" fill="#2a7b76"/><rect x="13" y="13" width="9" height="9" rx="2" fill="#14171f"/></svg>
+        </span>
+        <span>ShelfSense</span>
+      </a>
+      <nav class="topnav">
+        <span class="mono nav-tag">LIVE MARKET BENCHMARK</span>
+        <button type="button" class="btn btn-ghost" id="methodBtn">How it works</button>
+        <button type="button" class="btn btn-ghost" id="newProductBtn">+ New product</button>
+      </nav>
+    </header>
+
+    <!-- Onboarding view -->
+    <main id="onboardView" class="onboard-view hidden">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="mono eyebrow">01 / ONBOARD YOUR PRODUCT</span>
+          <h1>Know where your product stands online.</h1>
+          <p class="hero-lead">Tell us what you sell. We automatically find comparable public listings, extract their live prices, photos and copy, and build a personalised dashboard with what to fix first.</p>
+          <form id="onboardForm" class="onboard-form">
+            <div class="field">
+              <label for="productName">Your product name</label>
+              <input id="productName" name="productName" type="text" required maxlength="120" placeholder="e.g. Minimalist 10% Vitamin C Face Serum" autocomplete="off" />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="productUrl">Your listing URL <span class="optional">(optional, for exact match)</span></label>
+                <input id="productUrl" name="productUrl" type="url" placeholder="https://..." autocomplete="off" />
+              </div>
+              <div class="field field-small">
+                <label for="currency">Market</label>
+                <select id="currency" name="currency">
+                  <option value="INR">India · INR</option>
+                  <option value="GBP">UK · GBP</option>
+                  <option value="USD">US · USD</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" id="onboardSubmit">Build my dashboard</button>
+            <p class="form-note mono">NO CONFIG FILES · NO ACCOUNT · LIVE PUBLIC LISTINGS</p>
+          </form>
+          <div id="onboardStatus" class="status hidden" role="status" aria-live="polite"></div>
+          <div class="trust-strip mono">
+            <span>EXACT SCORING FORMULA</span><span>·</span><span>REAL SOURCE LINKS</span><span>·</span><span>NO BLACK BOX</span>
+          </div>
+        </div>
+        <aside class="hero-art" aria-hidden="true">
+          <div class="art-grid">
+            <div class="art-card art-1"><span class="mono">YOUR PRODUCT</span><strong>Score 78 / 100</strong><div class="bar"><i style="width:78%"></i></div></div>
+            <div class="art-card art-2"><span class="mono">MARKET MEDIAN</span><strong>₹599</strong><div class="spark"><svg viewBox="0 0 120 32" fill="none"><path d="M2 24 L22 18 L42 21 L62 10 L82 14 L102 6 L118 9" stroke="#2a7b76" stroke-width="2.5"/></svg></div></div>
+            <div class="art-card art-3"><span class="mono">TOP KEYWORDS</span><div class="chips"><span>vitamin</span><span>serum</span><span>brightening</span></div></div>
+            <div class="art-ring"></div>
+          </div>
+        </aside>
+      </section>
+      <section class="three-up">
+        <div class="mini-step"><span class="mono">01</span><h3>Name your product</h3><p>Type what you sell, optionally paste your own product page.</p></div>
+        <div class="mini-step"><span class="mono">02</span><h3>We scan the market</h3><p>Automatic discovery and live extraction from public storefronts.</p></div>
+        <div class="mini-step"><span class="mono">03</span><h3>Get your scorecard</h3><p>Your rank, price position, keyword gaps and priority fixes.</p></div>
+      </section>
+    </main>
+
+    <!-- Dashboard view -->
+    <main id="dashboardView" class="dashboard-view hidden">
+      <section class="dash-head">
+        <div>
+          <span class="mono eyebrow" id="modeTag">PERSONALISED MARKET DASHBOARD</span>
+          <h1 id="dashTitle">Loading…</h1>
+          <p class="dash-sub" id="dashSub"></p>
+        </div>
+        <div class="dash-actions">
+          <button type="button" class="btn btn-secondary" id="refreshBtn">Refresh</button>
+          <button type="button" class="btn btn-secondary" id="rediscoverBtn">Discover new competitors</button>
+          <select id="profileSwitcher" class="switcher" aria-label="Switch dashboard"></select>
+        </div>
+      </section>
+
+      <div id="dashStatus" class="status hidden" role="status" aria-live="polite"></div>
+
+      <section id="yourSection" class="your-section">
+        <div class="section-head">
+          <div><span class="mono eyebrow">YOUR PRODUCT VS THE MARKET</span><h2>Your product at a glance</h2></div>
+          <span class="match-badge mono" id="matchBadge"></span>
+        </div>
+        <div class="kpi-grid your-kpis" id="yourKpis"></div>
+        <p class="your-caption" id="yourCaption"></p>
+        <div class="actions-card">
+          <div class="actions-head"><span class="mono">WHAT TO FIX FIRST</span><span class="mono">PRIORITY ORDER</span></div>
+          <ol class="priority-list" id="priorityList"></ol>
+        </div>
+        <details class="breakdown-card">
+          <summary><span class="mono">SHOW EXACT SCORE BREAKDOWN FOR YOUR LISTING</span><span class="mono muted">+ EXPAND</span></summary>
+          <div id="scoreBreakdown"></div>
+        </details>
+      </section>
+
+      <section class="market-section">
+        <div class="section-head"><div><span class="mono eyebrow">CATEGORY BENCHMARKS</span><h2>The market right now</h2></div></div>
+        <div class="kpi-grid" id="marketKpis"></div>
+      </section>
+
+      <section class="tabs-wrap">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" data-tab="overview">Overview &amp; Changes</button>
+          <button type="button" class="tab" data-tab="creatives">Creatives</button>
+          <button type="button" class="tab" data-tab="copy">Titles &amp; Descriptions</button>
+          <button type="button" class="tab" data-tab="pricing">Pricing &amp; History</button>
+        </div>
+
+        <div class="tab-panel" id="tab-overview">
+          <div class="panel-grid">
+            <div class="card"><span class="mono card-label">CATEGORY DIRECTIVES</span><ul id="categoryDirectives" class="directive-list"></ul></div>
+            <div class="card"><span class="mono card-label">WHAT CHANGED SINCE LAST RUN</span><div id="changesBox" class="table-scroll"></div></div>
+          </div>
+          <div class="panel-grid">
+            <div class="card"><span class="mono card-label">LISTING QUALITY SCORE</span><div id="scoreChart" class="chart"></div></div>
+            <div class="card"><span class="mono card-label">PRICE DISTRIBUTION</span><div id="priceChart" class="chart"></div></div>
+          </div>
+          <div class="card">
+            <div class="table-head"><span class="mono card-label">ACTUAL LISTING LINKS SCRAPED &amp; ANALYSED</span><span class="mono muted" id="sourceCount"></span></div>
+            <p class="provenance-intro">Every row below was fetched live from a public product page. Click any title to open the exact page we read; <code>extraction_method</code> tells you which structured-data layer produced the fields.</p>
+            <div id="provenanceTable" class="table-scroll"></div>
+          </div>
+        </div>
+
+        <div class="tab-panel hidden" id="tab-creatives">
+          <div class="panel-grid">
+            <div class="card"><span class="mono card-label">CREATIVE PATTERN COVERAGE</span><div id="tagChart" class="chart"></div></div>
+            <div class="card"><span class="mono card-label">GALLERY DEPTH PER LISTING</span><div id="imageChart" class="chart"></div></div>
+          </div>
+          <div class="card"><span class="mono card-label">PER-LISTING CREATIVE DIRECTIVES</span><div id="creativeTable" class="table-scroll"></div></div>
+        </div>
+
+        <div class="tab-panel hidden" id="tab-copy">
+          <div class="panel-grid">
+            <div class="card"><span class="mono card-label">TOP RECURRING TITLE KEYWORDS</span><div id="keywordChart" class="chart"></div></div>
+            <div class="card"><span class="mono card-label">TITLE LENGTH VS DESCRIPTION DEPTH</span><div id="scatterChart" class="chart"></div></div>
+          </div>
+          <div class="card"><span class="mono card-label">TITLE &amp; DESCRIPTION DIRECTIVES</span><div id="copyTable" class="table-scroll"></div></div>
+        </div>
+
+        <div class="tab-panel hidden" id="tab-pricing">
+          <div class="card"><span class="mono card-label">PRICE BAND TREND OVER TIME</span><div id="trendChart" class="chart"></div></div>
+          <div class="card">
+            <div class="table-head"><span class="mono card-label">PER-LISTING PRICING</span><button type="button" class="btn btn-secondary btn-sm" id="exportBtn">Download CSV</button></div>
+            <div id="pricingTable" class="table-scroll"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Methodology / Trust view -->
+    <main id="methodView" class="method-view hidden">
+      <div class="dash-head">
+        <div>
+          <span class="mono eyebrow">TRANSPARENCY &amp; METHODOLOGY</span>
+          <h1>Exactly what we do, and how every number is calculated</h1>
+          <p class="dash-sub">No black-box AI score. Every field comes from a public listing link you can open yourself.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="backToDashBtn">Back to dashboard</button>
+      </div>
+
+      <section class="method-block">
+        <span class="mono eyebrow">01 / BACKEND PIPELINE</span>
+        <h2>What happens when you click "Build my dashboard"</h2>
+        <div class="pipeline-steps">
+          <div class="pipe-step"><span class="mono">STEP 1 · QUERY</span><h3>Turn your product name into search terms</h3><p>We strip a fixed list of generic stopwords (e.g. the, and, for, with, from, your, pack, size, free, new, best, all, skin, face, care, buy, online, price, product, shop, ml, gm, g, oz, of, in, to, a, an, on, by, or), keep the remaining distinctive tokens (brand, concentration, ingredient, category), and build a compact query of up to 9 words. Example: <code>"Minimalist 10% Vitamin C Face Serum"</code> → <code>minimalist 10% vitamin serum</code>.</p></div>
+          <div class="pipe-step"><span class="mono">STEP 2 · DISCOVER</span><h3>Search public catalogue pages</h3><p>The server fetches public search pages for your chosen market — <strong>INR:</strong> Flipkart + HealthKart · <strong>GBP:</strong> Cult Beauty + Lookfantastic · <strong>USD:</strong> SkinStore + Lookfantastic. It extracts product-page hrefs matching each store's URL pattern, filters by how many of your query tokens appear in the link/anchor text, caps results per store for diversity, and deduplicates by URL. Up to 10 listing URLs are selected. If you paste your own product URL, it is always included first.</p></div>
+          <div class="pipe-step"><span class="mono">STEP 3 · EXTRACT</span><h3>Layered structured-data parsing</h3><p>Each product URL is fetched (12-second timeout, browser-like headers) and parsed in strict priority order: <strong>1) JSON-LD</strong> <code>&lt;script type="application/ld+json"&gt;</code> <code>Product</code> / <code>ProductGroup</code> nodes including <code>@graph</code> and <code>offers</code> → <strong>2) OpenGraph &amp; product meta tags</strong> (<code>og:title</code>, <code>product:price:amount</code>, <code>og:image</code>) → <strong>3) <code>__NEXT_DATA__</code></strong> JSON. Fields captured: title, vendor, price, MRP/highPrice, discount %, stock availability, rating, review count, description text, and image URLs. A listing is discarded if no title or numeric price is found. Each result is stored with a <code>sku_id</code> of <code>domain-sku_or_url_hash</code> so the same product can be tracked across runs.</p></div>
+          <div class="pipe-step"><span class="mono">STEP 4 · ANALYSE</span><h3>Benchmarks, scores &amp; directives</h3><p>We deduplicate by <code>sku_id</code>, compute category percentiles and keyword frequencies, apply the exact rule-based scoring formula below, and generate four plain-English directives (Creative, Title, Description, Pricing) per listing. No LLM or paid API is involved.</p></div>
+          <div class="pipe-step"><span class="mono">STEP 5 · PERSONALISE</span><h3>Match your product</h3><p>If you supplied a listing URL, we match on normalised domain + path. Otherwise we compare tokens in your product name against each scraped title and URL slug: ≥85% overlap = exact, 60–84% = partial, below 60% = unmatched (we say so honestly instead of guessing). Your priority actions are generated from the specific gaps between your listing and the category benchmarks.</p></div>
+          <div class="pipe-step"><span class="mono">STEP 6 · STORE &amp; REFRESH</span><h3>Persistence and change log</h3><p>Results are saved in a D1 database with three tables: <code>profiles</code> (your onboarding), <code>snapshots</code> (full dated JSON payloads), and <code>history</code> (one price-band row per run date). On refresh, <code>compute_diff</code> compares the new <code>sku_id</code> set with the previous snapshot and logs price changes ≥1%, stock flips, title edits, image-count changes, and new/removed listings. A scheduled cron refreshes recent profiles every 3 days at 03:00 UTC.</p></div>
+        </div>
+      </section>
+
+      <section class="method-block">
+        <span class="mono eyebrow">02 / THE EXACT SCORING FORMULA</span>
+        <h2>How the 0–100 listing score is assigned</h2>
+        <p class="method-lead">This is a <strong>rule-based digital-shelf completeness score</strong>, not a prediction of sales, conversion rate, or search ranking. It is computed deterministically from four components. The full implementation is in <code>src/analyzer.ts</code> (<code>applyRuleBasedDirectives</code>).</p>
+        <div class="formula-table">
+          <table>
+            <thead><tr><th>Component</th><th>Max</th><th>Exact formula</th><th>Why it matters</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Gallery depth</strong></td><td>30</td><td><code>min(30, floor((image_count / max(avg_image_count, 5)) * 25))</code></td><td>More images relative to the category give shoppers more angles, ingredient callouts and usage proof. Denominator floors at 5 so tiny categories don't inflate scores.</td></tr>
+              <tr><td><strong>Title structure</strong></td><td>25</td><td><code>25</code> if <code>45 ≤ title_length ≤ 90</code> characters, else <code>15</code></td><td>Rewards a title long enough to carry brand, attribute and size, but short enough to avoid mobile truncation.</td></tr>
+              <tr><td><strong>Description depth &amp; trust cues</strong></td><td>25</td><td><code>min(25, floor((word_count / max(avg_word_count, 80)) * 20) + min(5, benefit_cue_count))</code></td><td>Rewards copy depth relative to the category plus up to 5 points for explicit trust/usage signals from a fixed 16-term list.</td></tr>
+              <tr><td><strong>Stock availability</strong></td><td>20</td><td><code>20</code> in stock · <code>5</code> out of stock</td><td>An out-of-stock listing cannot convert.</td></tr>
+              <tr><td><strong>Final clamp</strong></td><td>100</td><td><code>max(10, min(100, sum of the four))</code></td><td>Keeps every scored listing on a consistent 10–100 scale.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="method-grid">
+          <div class="method-card"><span class="mono">16 TRUST / USAGE CUES COUNTED</span><p class="cues">sensitive · clinically · dermatologist · tested · fragrance-free · paraben-free · vegan · cruelty-free · non-comedogenic · how to use · ingredients · results · spf · glow · brighten · dark spots</p></div>
+          <div class="method-card"><span class="mono">BENCHMARK DEFINITIONS</span><ul><li><strong>Median / P25 / P75:</strong> linear-interpolated percentiles of all scraped prices in this dashboard.</li><li><strong>Discount %:</strong> <code>(MRP − price) / MRP × 100</code> when MRP is present in structured data, otherwise <code>0</code> (never guessed).</li><li><strong>Top title keywords:</strong> each distinct token after stopword removal counts once per title; ranked by document frequency.</li><li><strong>Creative tags:</strong> inferred from image count thresholds: ≥1 studio_hero, ≥3 ingredient_callout, ≥5 how_to_use, ≥6 before_after_or_social_proof, ≥7 comparison_chart.</li><li><strong>Price_vs_median:</strong> <code>(your price − median) / median × 100</code>.</li></ul></div>
+        </div>
+      </section>
+
+      <section class="method-block">
+        <span class="mono eyebrow">03 / PER-PRODUCT DIRECTIVES &amp; PRIORITY ACTIONS</span>
+        <h2>How the advice is generated</h2>
+        <div class="method-grid">
+          <div class="method-card"><span class="mono">4 DIRECTIVES PER LISTING</span><ul>
+            <li><strong>Creative:</strong> compares <code>image_count</code> with <code>max(5, avg_image_count − 0.5)</code> and the 7-image threshold.</li>
+            <li><strong>Title:</strong> checks character length (&lt;40 short, &gt;95 truncation risk) and which of the top 6 category keywords are missing.</li>
+            <li><strong>Description:</strong> compares <code>word_count</code> with <code>max(60, avg_word_count × 0.7)</code> and counts trust/usage cues (&lt;3 = weak).</li>
+            <li><strong>Pricing:</strong> compares price against P25/P75 bands and visible discount against the category average.</li>
+          </ul></div>
+          <div class="method-card"><span class="mono">YOUR "WHAT TO FIX FIRST" LIST</span><p>Generated directly from measured deltas: image gap vs category average, missing high-frequency title keywords, price position vs median (±10% threshold), and description word-count gap. If we cannot confidently match your listing, we say so and give category benchmarks instead of pretending.</p></div>
+        </div>
+      </section>
+
+      <section class="method-block">
+        <span class="mono eyebrow">04 / HONEST LIMITATIONS</span>
+        <h2>What this data can and cannot tell you</h2>
+        <div class="caveat-list">
+          <div class="caveat"><span class="mono">SCRAPED, NOT SELF-REPORTED BY YOU</span><p>Prices, stock, descriptions and image counts are whatever the public page exposed in structured data on the capture date. Marketplace descriptions are often truncated or boilerplate copy, so description scores can understate a brand's actual detail page.</p></div>
+          <div class="caveat"><span class="mono">STRUCTURED DATA DEPENDENT</span><p>We only accept listings that expose parseable JSON-LD, OpenGraph or Next.js product data. Some storefronts block automated requests or render via client-side JavaScript; those listings are skipped rather than estimated or invented. You will never see fabricated rows.</p></div>
+          <div class="caveat"><span class="mono">DIRECTIONAL HEURISTIC, NOT A RANKING</span><p>The 0–100 score measures listing completeness against the tracked set. It is not a Google ranking factor, an AI recommendation score, or a conversion forecast. Use it to spot concrete gaps (gallery, title, copy, price position) — not as an absolute grade.</p></div>
+          <div class="caveat"><span class="mono">SAMPLE SIZE &amp; MARKET</span><p>Each dashboard is based on up to 10 discovered listings in one currency/market. Results shift if the search results or extraction layer change; every refresh recomputes benchmarks from the current snapshot only. Click the source links to verify any number yourself.</p></div>
+          <div class="caveat"><span class="mono">DATA STORED</span><p>We store only the product name, optional URL you submit, discovered source URLs, and the resulting snapshots/history in D1. No accounts, cookies, or personal tracking.</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span class="mono">SHELFSENSE · LIVE PUBLIC LISTINGS · AUTO-REFRESHED EVERY 3 DAYS</span>
+      <span><button type="button" class="link-btn" id="footerMethodBtn">How scores &amp; backend work</button> · Rule-based estimates from public product pages; verify via the source links on every listing.</span>
+    </footer>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

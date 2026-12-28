@@ -11,6 +11,11 @@ __pycache__/
 .env
 .env.*
 
+# Node / Cloudflare Worker (shelfsense/)
+node_modules/
+.wrangler/
+.dev.vars
+
 # IDE / OS
 .vscode/
 .idea/
