@@ -7,75 +7,161 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+from src.pipeline import load_profile, run_onboarding, run_refresh
+
 ROOT = Path(__file__).resolve().parent
 LATEST_PATH = ROOT / "data" / "latest.json"
 HISTORY_PATH = ROOT / "data" / "history.json"
 
 st.set_page_config(
-    page_title="E-Commerce Category Intelligence",
+    page_title="ShelfSense — Your Product, Benchmarked",
     page_icon="📊",
     layout="wide",
+    initial_sidebar_state="collapsed",
 )
 
 
-@st.cache_data(ttl=300)
 def load_dashboard_data() -> tuple[dict | None, list[dict]]:
     latest = json.loads(LATEST_PATH.read_text(encoding="utf-8")) if LATEST_PATH.exists() else None
     history = json.loads(HISTORY_PATH.read_text(encoding="utf-8")) if HISTORY_PATH.exists() else []
     return latest, history
 
 
-latest, history = load_dashboard_data()
+def _onboard(product_name: str, product_url: str, currency: str) -> None:
+    with st.spinner("Searching public storefronts and building your personalised dashboard..."):
+        run_onboarding(product_name, product_url=product_url, currency=currency, max_urls=12)
+    st.session_state["onboarded"] = True
+    st.session_state["show_onboard"] = False
+    st.rerun()
 
-if not latest or not latest.get("products"):
-    st.title("E-Commerce Category Intelligence")
-    st.warning(
-        "No snapshot data found yet. Run `python -m src.pipeline --demo` (for sample data) "
-        "or configure `config/categories.yaml` and run `python -m src.pipeline`."
+
+def _refresh(rediscover: bool) -> None:
+    profile = load_profile()
+    if not profile:
+        return
+    with st.spinner("Refreshing live listings..."):
+        run_refresh(profile, rediscover=rediscover)
+    st.rerun()
+
+
+# --- Onboarding gate: just tell us your product ---
+show_onboard = st.session_state.get("show_onboard", False)
+if show_onboard or not LATEST_PATH.exists():
+    st.title("Know where your product stands online")
+    st.caption(
+        "Type your product name (and optionally its listing URL). We automatically find comparable "
+        "public listings, extract their live prices, images and copy, and build your personalised dashboard."
     )
+    with st.form("onboarding", clear_on_submit=False):
+        product_name = st.text_input("What product do you sell?", placeholder="e.g. Minimalist 10% Vitamin C Face Serum")
+        product_url = st.text_input(
+            "Your product listing URL (optional)",
+            placeholder="https://... — paste this for an exact side-by-side comparison",
+        )
+        currency = st.selectbox("Market / currency", ["INR", "GBP", "USD"], index=0)
+        submitted = st.form_submit_button("Build my dashboard", type="primary", disabled=not product_name.strip())
+    if submitted and product_name.strip():
+        _onboard(product_name.strip(), product_url.strip(), currency)
     st.stop()
+
+latest, history = load_dashboard_data()
+if not latest or not latest.get("products"):
+    st.session_state["show_onboard"] = True
+    st.rerun()
 
 bench = latest["benchmarks"]
 products = latest["products"]
 changes = latest.get("changes", [])
+profile = latest.get("profile")
+personalized = latest.get("personalized")
 df = pd.DataFrame(products)
-currency = df["currency"].iloc[0] if "currency" in df.columns and len(df) else "INR"
+currency = (profile or {}).get("currency") or (
+    df["currency"].iloc[0] if "currency" in df.columns and len(df) else "INR"
+)
 
-# Extract directive columns cleanly for table views
 df["creative_directive"] = df["directives"].apply(lambda d: d.get("creative", ""))
 df["title_directive"] = df["directives"].apply(lambda d: d.get("title", ""))
 df["description_directive"] = df["directives"].apply(lambda d: d.get("description", ""))
 df["pricing_directive"] = df["directives"].apply(lambda d: d.get("pricing", ""))
 df["title_chars"] = df["title"].str.len()
 
-# Sidebar filters
+# --- Top bar: who we're tracking + one-click actions ---
+head_l, head_r = st.columns([3, 1], vertical_alignment="center")
+with head_l:
+    product_title = profile["product_name"] if profile else latest["category_name"]
+    st.title(product_title)
+    st.caption(
+        f"Personalised market dashboard · {len(products)} live listings · "
+        f"last updated {latest['generated_at'][:10]}"
+    )
+with head_r:
+    b1, b2 = st.columns(2)
+    with b1:
+        if st.button("Refresh", use_container_width=True, help="Re-check all saved listings"):
+            _refresh(rediscover=False)
+    with b2:
+        if st.button("Change product", use_container_width=True):
+            st.session_state["show_onboard"] = True
+            st.rerun()
+
+if latest.get("analysis_mode") == "demo_seed":
+    st.info("Viewing sample seed data. Type your product above to build your personalised dashboard.")
+
+# --- Your product vs the market ---
+if personalized:
+    yours = personalized.get("your_product")
+    confidence = personalized.get("match_confidence", "none")
+    match_label = {
+        "exact": "Matched your listing",
+        "partial": "Closest matching listing",
+        "none": "Your listing not found",
+    }.get(confidence, "Your listing not found")
+
+    st.subheader("Your product at a glance")
+    if yours:
+        y1, y2, y3, y4 = st.columns(4)
+        y1.metric("Your listing score", f"{yours['score']} / 100")
+        y2.metric("Market rank", f"#{personalized['rank']} of {len(products)}")
+        y3.metric("Your price", f"{currency} {yours['price']:,.0f}")
+        y4.metric("Images", f"{yours['image_count']} (avg {bench['avg_image_count']:.1f})")
+        st.caption(
+            f"{match_label}: **{yours['title'][:110]}** · "
+            f"{personalized['price_vs_median_pct']:+.1f}% vs {currency} {bench['median_price']:,.0f} median · "
+            f"{personalized['score_gap']} pts behind the top listing"
+        )
+    else:
+        st.info(
+            "We found comparable listings but could not confirm your exact listing. "
+            "Paste your product URL in **Change product** for an exact side-by-side comparison."
+        )
+
+    with st.expander("What to fix first (personalised for your product)", expanded=True):
+        for i, action in enumerate(personalized.get("priority_actions", []), 1):
+            st.markdown(f"**{i}.** {action}")
+
+# --- Category KPI strip ---
+c1, c2, c3, c4 = st.columns(4)
+c1.metric("Tracked Listings", f"{len(df)} / {bench['sku_count']}")
+c2.metric("Median Price", f"{currency} {bench['median_price']:,.0f}")
+c3.metric("Avg Discount", f"{bench['avg_discount_pct']:.1f}%")
+c4.metric("Avg Images / SKU", f"{bench['avg_image_count']:.1f}")
+
+# --- Sidebar filters ---
 with st.sidebar:
     st.header("Filters")
     stores = sorted(df["source_store"].unique().tolist())
     selected_stores = st.multiselect("Storefronts", stores, default=stores)
-    in_stock_only = st.checkbox("In-stock SKUs only", value=False)
+    in_stock_only = st.checkbox("In-stock listings only", value=False)
     min_score = st.slider("Minimum listing score", 0, 100, 0, step=5)
     st.divider()
+    if st.button("Discover new competitors", use_container_width=True):
+        _refresh(rediscover=True)
     st.caption(f"Last updated: {latest['generated_at'][:10]}")
     st.caption(f"Analysis mode: `{latest.get('analysis_mode', 'rules_only')}`")
 
 filtered = df[df["source_store"].isin(selected_stores) & (df["score"] >= min_score)].copy()
 if in_stock_only:
     filtered = filtered[filtered["in_stock"]]
-
-st.title(f"📊 {latest['category_name']}")
-if latest.get("analysis_mode") == "demo_seed":
-    st.info(
-        "Viewing **demo seed data**. Update `config/categories.yaml` with real Shopify D2C domains "
-        "and run GitHub Actions to track live listings."
-    )
-
-# Top KPI strip
-c1, c2, c3, c4 = st.columns(4)
-c1.metric("Tracked SKUs", f"{len(filtered)} / {bench['sku_count']}")
-c2.metric("Median Price", f"{currency} {bench['median_price']:,.0f}")
-c3.metric("Avg Discount", f"{bench['avg_discount_pct']:.1f}%")
-c4.metric("Avg Images / SKU", f"{bench['avg_image_count']:.1f}")
 
 tab_overview, tab_creatives, tab_copy, tab_pricing = st.tabs(
     ["Overview & Changes", "Creatives", "Titles & Descriptions", "Pricing & History"]
@@ -145,7 +231,7 @@ with tab_creatives:
         )
         st.plotly_chart(fig_imgs, use_container_width=True)
 
-    st.subheader("Per-SKU Creative Directives")
+    st.subheader("Per-Listing Creative Directives")
     st.dataframe(
         filtered[["rank", "source_store", "title", "image_count", "creative_directive"]],
         use_container_width=True,
@@ -201,9 +287,9 @@ with tab_pricing:
         )
         st.plotly_chart(fig_trend, use_container_width=True)
     else:
-        st.caption("History chart populates after multiple scheduled runs.")
+        st.caption("History chart populates after multiple runs.")
 
-    st.subheader("Per-SKU Pricing & Export")
+    st.subheader("Per-Listing Pricing & Export")
     export_cols = [
         "rank", "source_store", "title", "price", "mrp", "discount_pct",
         "in_stock", "score", "pricing_directive", "source_url",

@@ -3,15 +3,18 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional
 
 import yaml
 
 from src.analyzer import apply_rule_based_directives, compute_benchmarks, enrich_with_gemini
 from src.diff_engine import compute_diff
-from src.models import ChangeEvent, DashboardPayload, ProductSnapshot
+from src.discovery import DiscoveredListing, derive_keywords, discover_product_urls
+from src.models import ChangeEvent, DashboardPayload, ProductSnapshot, UserProfile
+from src.personalize import build_personalized_insight
 from src.scraper import (
     discover_urls_from_sitemap,
     scrape_generic_product_url,
@@ -27,6 +30,163 @@ SNAPSHOTS_DIR = DATA_DIR / "snapshots"
 LATEST_PATH = DATA_DIR / "latest.json"
 HISTORY_PATH = DATA_DIR / "history.json"
 CONFIG_PATH = ROOT / "config" / "categories.yaml"
+PROFILE_PATH = DATA_DIR / "profile.json"
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def load_profile() -> Optional[UserProfile]:
+    if not PROFILE_PATH.exists():
+        return None
+    try:
+        return UserProfile.model_validate(json.loads(PROFILE_PATH.read_text(encoding="utf-8")))
+    except Exception as exc:
+        logger.warning("Could not load saved profile: %s", exc)
+        return None
+
+
+def save_profile(profile: UserProfile) -> None:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    PROFILE_PATH.write_text(profile.model_dump_json(indent=2), encoding="utf-8")
+
+
+def _finalize(
+    all_products: list[ProductSnapshot],
+    category_name: str,
+    profile: Optional[UserProfile] = None,
+) -> DashboardPayload:
+    """Deduplicate, analyze, personalize, diff, and persist a snapshot."""
+    if not all_products:
+        raise SystemExit(
+            "No products scraped. Check the WARNING/ERROR lines above for blocked or invalid sources."
+        )
+
+    seen: set[str] = set()
+    unique_products: list[ProductSnapshot] = []
+    for p in all_products:
+        if p.sku_id in seen:
+            continue
+        seen.add(p.sku_id)
+        p.rank = len(unique_products) + 1
+        unique_products.append(p)
+
+    apply_rule_based_directives(unique_products)
+    used_gemini = enrich_with_gemini(unique_products)
+    benchmarks = compute_benchmarks(unique_products)
+    personalized = (
+        build_personalized_insight(unique_products, benchmarks, profile) if profile else None
+    )
+    changes = compute_diff(_load_previous_products(), unique_products)
+
+    payload = DashboardPayload(
+        category_name=category_name,
+        analysis_mode="rules_plus_gemini" if used_gemini else "rules_only",
+        benchmarks=benchmarks,
+        changes=changes,
+        products=unique_products,
+        profile=profile,
+        personalized=personalized,
+    )
+    LATEST_PATH.write_text(payload.model_dump_json(indent=2), encoding="utf-8")
+    snap_path = SNAPSHOTS_DIR / f"{payload.generated_at[:10]}.json"
+    snap_path.write_text(payload.model_dump_json(indent=2), encoding="utf-8")
+    _append_history(payload)
+    logger.info("Pipeline complete: %d SKUs saved (%s)", len(unique_products), payload.analysis_mode)
+    return payload
+
+
+def _scrape_discovered(
+    listings: list[DiscoveredListing],
+    currency: str,
+    delay: float = 0.4,
+    use_crawl4ai: bool = False,
+) -> list[ProductSnapshot]:
+    products: list[ProductSnapshot] = []
+    for item in listings:
+        snapshot = scrape_generic_product_url(
+            url=item.url,
+            store_name=item.store,
+            currency=currency,
+            delay_seconds=delay,
+            use_crawl4ai_fallback=use_crawl4ai,
+            rank=len(products) + 1,
+        )
+        if snapshot:
+            products.append(snapshot)
+    return products
+
+
+def run_onboarding(
+    product_name: str,
+    product_url: str = "",
+    currency: str = "INR",
+    max_urls: int = 12,
+    delay: float = 0.4,
+) -> DashboardPayload:
+    """Onboard from a product name/URL, auto-discover the web, and build the dashboard."""
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    SNAPSHOTS_DIR.mkdir(parents=True, exist_ok=True)
+    ts = now()
+    keywords = derive_keywords(product_name)
+    currency = (currency or "INR").upper()
+    profile = UserProfile(
+        product_name=product_name.strip(),
+        product_url=product_url.strip(),
+        keywords=keywords,
+        category_name=f"{product_name.strip()} — Market Watch",
+        currency=currency,
+        created_at=ts,
+        updated_at=ts,
+    )
+
+    discovered, query = discover_product_urls(
+        product_name, keywords=keywords, currency=currency, max_urls=max_urls
+    )
+    listings: list[DiscoveredListing] = []
+    if product_url.strip():
+        listings.append(
+            DiscoveredListing(
+                url=product_url.strip(),
+                store="Your product",
+                title_hint=product_name,
+                currency=currency,
+                provider="user",
+            )
+        )
+    listings.extend(discovered)
+    logger.info("Onboarding %r via query %r: %d sources", product_name, query, len(listings))
+
+    products = _scrape_discovered(listings, currency=currency, delay=delay)
+    profile.sources = [item.url for item in discovered]
+    save_profile(profile)
+    return _finalize(products, profile.category_name, profile)
+
+
+def run_refresh(profile: UserProfile, rediscover: bool = True, delay: float = 0.4) -> DashboardPayload:
+    """Refresh an already-onboarded product using its saved (and optionally new) sources."""
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    SNAPSHOTS_DIR.mkdir(parents=True, exist_ok=True)
+    sources = list(dict.fromkeys(([profile.product_url] if profile.product_url else []) + profile.sources))
+    discovered, _ = discover_product_urls(
+        profile.product_name, keywords=profile.keywords, currency=profile.currency,
+        max_urls=12,
+    )
+    if rediscover:
+        sources = list(dict.fromkeys(sources + [d.url for d in discovered]))
+        profile.sources = [d.url for d in discovered]
+    listings = [
+        DiscoveredListing(url=u, store="Your product" if u == profile.product_url else "Market listing")
+        for u in sources
+    ]
+    profile.updated_at = now()
+    save_profile(profile)
+    return _finalize(
+        _scrape_discovered(listings, currency=profile.currency, delay=delay),
+        profile.category_name,
+        profile,
+    )
 
 
 def _load_previous_products() -> list[ProductSnapshot]:
@@ -168,12 +328,27 @@ def run_pipeline(demo: bool = False) -> None:
         logger.info("Wrote demo dataset to %s", LATEST_PATH)
         return
 
+    profile = load_profile()
+    if profile:
+        logger.info("Saved profile found for %r; refreshing personalized dashboard...", profile.product_name)
+        run_refresh(profile, rediscover=False)
+        return
+
     config = yaml.safe_load(CONFIG_PATH.read_text(encoding="utf-8"))
-    previous_products = _load_previous_products()
     all_products: list[ProductSnapshot] = []
     currency = config.get("currency", "INR")
     delay = float(config.get("request_delay_seconds", 1.5))
     use_crawl4ai = bool(config.get("use_crawl4ai_fallback", True))
+
+    # Fail early with a clear message if the config still contains placeholder domains.
+    placeholder_re = re.compile(r"example[-.]|your[-_]?store|your[-_]?brand", re.I)
+    for store in config.get("stores", []) or []:
+        if placeholder_re.search(str(store.get("domain", ""))):
+            raise SystemExit(
+                f"Config still has placeholder store domain '{store.get('domain')}'. "
+                "Replace it with a real Shopify domain in config/categories.yaml, "
+                "or move real product URLs into generic_products."
+            )
 
     # 1. Shopify bulk JSON feeds
     for store in config.get("stores", []) or []:
@@ -235,44 +410,25 @@ def run_pipeline(demo: bool = False) -> None:
         except Exception as exc:
             logger.error("Failed sitemap crawl %s: %s", sm_url, exc)
 
-    if not all_products:
-        raise SystemExit(
-            "No products scraped. Update config/categories.yaml with real storefront domains/URLs, "
-            "or run `python -m src.pipeline --demo` to populate starter demo data."
-        )
-
-    # Deduplicate by sku_id while preserving order
-    seen: set[str] = set()
-    unique_products: list[ProductSnapshot] = []
-    for p in all_products:
-        if p.sku_id in seen:
-            continue
-        seen.add(p.sku_id)
-        p.rank = len(unique_products) + 1
-        unique_products.append(p)
-
-    apply_rule_based_directives(unique_products)
-    used_gemini = enrich_with_gemini(unique_products)
-    benchmarks = compute_benchmarks(unique_products)
-    changes = compute_diff(previous_products, unique_products)
-
-    payload = DashboardPayload(
-        category_name=config.get("category_name", "Category Intelligence"),
-        analysis_mode="rules_plus_gemini" if used_gemini else "rules_only",
-        benchmarks=benchmarks,
-        changes=changes,
-        products=unique_products,
-    )
-
-    LATEST_PATH.write_text(payload.model_dump_json(indent=2), encoding="utf-8")
-    snap_path = SNAPSHOTS_DIR / f"{payload.generated_at[:10]}.json"
-    snap_path.write_text(payload.model_dump_json(indent=2), encoding="utf-8")
-    _append_history(payload)
-    logger.info("Pipeline complete: %d SKUs saved (%s)", len(unique_products), payload.analysis_mode)
+    _finalize(all_products, config.get("category_name", "Category Intelligence"))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run e-commerce category intelligence pipeline")
     parser.add_argument("--demo", action="store_true", help="Write clearly labeled demo seed data")
+    parser.add_argument("--onboard", metavar="PRODUCT", help="Onboard a product name and auto-discover listings")
+    parser.add_argument("--url", default="", help="Optional direct URL of your own product listing")
+    parser.add_argument("--currency", default="INR", help="Currency / market (INR, GBP, USD)")
+    parser.add_argument("--max-urls", type=int, default=12, help="Max listings to discover")
+    parser.add_argument("--refresh", action="store_true", help="Also re-discover new competitor listings")
     args = parser.parse_args()
-    run_pipeline(demo=args.demo)
+    if args.onboard:
+        run_onboarding(args.onboard, product_url=args.url, currency=args.currency, max_urls=args.max_urls)
+    elif args.refresh:
+        saved = load_profile()
+        if saved:
+            run_refresh(saved, rediscover=True)
+        else:
+            run_pipeline()
+    else:
+        run_pipeline(demo=args.demo)

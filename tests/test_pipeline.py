@@ -8,7 +8,9 @@ from streamlit.testing.v1 import AppTest
 
 from src.analyzer import apply_rule_based_directives, compute_benchmarks
 from src.diff_engine import compute_diff
-from src.models import ProductSnapshot
+from src.discovery import build_search_query, derive_keywords
+from src.models import ProductSnapshot, UserProfile
+from src.personalize import build_personalized_insight
 from src.pipeline import _build_demo_seed
 from src.scraper import (
     _parse_price,
@@ -163,4 +165,31 @@ def test_demo_seed_and_streamlit_app():
     at = AppTest.from_file(str(app_path))
     at.run(timeout=15)
     assert not at.exception
-    assert len(at.metric) == 4
+    assert len(at.metric) >= 4
+
+
+def test_onboarding_keyword_derivation():
+    keywords = derive_keywords("Minimalist 10% Vitamin C Face Serum, 30ml")
+    assert "minimalist" in keywords
+    assert "vitamin" in keywords
+    assert "serum" in keywords
+    assert "face" not in keywords  # generic stopword
+    assert "10%" in build_search_query("Minimalist 10% Vitamin C Face Serum, 30ml", keywords)
+
+
+def test_personalized_insight_matches_your_product():
+    products = [
+        _make_product("sku-1", "Minimalist 10% Vitamin C Face Serum, 30ml", price=599.0, image_count=3),
+        _make_product("sku-2", "Some Other Brand Vitamin C Serum, 30ml", price=749.0, image_count=8),
+    ]
+    apply_rule_based_directives(products)
+    profile = UserProfile(product_name="Minimalist 10% Vitamin C Face Serum, 30ml")
+    insight = build_personalized_insight(products, compute_benchmarks(products), profile)
+    assert insight.match_confidence == "exact"
+    assert insight.your_product is not None
+    assert insight.your_product.is_yours is True
+    assert insight.rank == 2
+    assert insight.score_gap > 0
+    assert insight.price_vs_median_pct < 0
+    assert any("image" in action.lower() for action in insight.priority_actions)
+

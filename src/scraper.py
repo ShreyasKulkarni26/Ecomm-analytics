@@ -64,20 +64,38 @@ def _matches_keywords(text: str, keywords: list[str]) -> bool:
 
 
 def _fetch_url(url: str, delay_seconds: float = 1.5, retries: int = 2) -> httpx.Response:
-    """Polite HTTP GET with simple backoff."""
+    """Polite HTTP GET with backoff that respects 429/503 Retry-After."""
     last_exc: Optional[Exception] = None
     for attempt in range(retries + 1):
         try:
-            time.sleep(delay_seconds if attempt == 0 else delay_seconds * (attempt + 1))
+            wait = delay_seconds if attempt == 0 else delay_seconds * (attempt + 1)
+            time.sleep(wait)
             with httpx.Client(
                 headers=DEFAULT_HEADERS, timeout=20.0, follow_redirects=True
             ) as client:
                 resp = client.get(url)
+                if resp.status_code in (429, 503):
+                    retry_after = resp.headers.get("retry-after", "")
+                    try:
+                        wait = max(float(retry_after), wait * 2)
+                    except ValueError:
+                        wait = wait * 3
+                    resp.close()
+                    raise httpx.HTTPStatusError(
+                        f"Rate limited ({resp.status_code}) by {urlparse(url).netloc}; retry after {wait:.0f}s",
+                        request=resp.request,
+                        response=resp,
+                    )
                 resp.raise_for_status()
                 return resp
         except Exception as exc:
             last_exc = exc
             logger.warning("Attempt %d failed for %s: %s", attempt + 1, url, exc)
+            if attempt < retries and isinstance(exc, httpx.HTTPStatusError):
+                status = exc.response.status_code
+                if status in (400, 401, 403, 404, 410):
+                    break  # Retrying a hard rejection only wastes time.
+                time.sleep(min(delay_seconds * (attempt + 1) * 2, 12))
     assert last_exc is not None
     raise last_exc
 
@@ -101,7 +119,14 @@ def scrape_shopify_store(
 
     logger.info("Fetching Shopify feed: %s (%s)", store_name, url)
     resp = _fetch_url(url, delay_seconds=delay_seconds)
+    if "json" not in resp.headers.get("content-type", "").lower():
+        raise ValueError(
+            f"{clean_domain} did not return Shopify JSON at /products.json "
+            "(it may not be a Shopify store or may be serving an HTML fallback)."
+        )
     payload = resp.json()
+    if not isinstance(payload, dict) or "products" not in payload:
+        raise ValueError(f"Unexpected Shopify feed payload from {clean_domain}.")
 
     raw_products = payload.get("products", [])
     snapshots: list[ProductSnapshot] = []
