@@ -1,27 +1,19 @@
 {
   "category_name": "Minimalist 10% Vitamin C Face Serum — Market Watch",
-  "generated_at": "2026-12-28T18:24:05.563294+00:00",
+  "generated_at": "2026-12-31T10:04:49.630086+00:00",
   "analysis_mode": "rules_only",
   "benchmarks": {
-    "sku_count": 6,
-    "median_price": 554.0,
-    "p25_price": 482.75,
-    "p75_price": 636.5,
+    "sku_count": 5,
+    "median_price": 509.0,
+    "p25_price": 474.0,
+    "p75_price": 569.0,
     "avg_discount_pct": 0.0,
-    "avg_image_count": 3.0,
-    "avg_title_chars": 93.7,
-    "avg_word_count": 52.5,
+    "avg_image_count": 3.4,
+    "avg_title_chars": 97.8,
+    "avg_word_count": 56.6,
     "top_title_keywords": [
       {
-        "keyword": "vitamin",
-        "count": 6
-      },
-      {
         "keyword": "serum",
-        "count": 6
-      },
-      {
-        "keyword": "brightening",
         "count": 5
       },
       {
@@ -29,19 +21,23 @@
         "count": 5
       },
       {
-        "keyword": "women",
-        "count": 3
+        "keyword": "brightening",
+        "count": 5
+      },
+      {
+        "keyword": "vitamin",
+        "count": 5
       },
       {
         "keyword": "men",
         "count": 3
       },
       {
-        "keyword": "glow",
+        "keyword": "women",
         "count": 3
       },
       {
-        "keyword": "10%",
+        "keyword": "glow",
         "count": 3
       },
       {
@@ -59,12 +55,16 @@
       {
         "keyword": "damage",
         "count": 2
+      },
+      {
+        "keyword": "10%",
+        "count": 2
       }
     ],
     "creative_tag_counts": [
       {
         "tag": "studio_hero",
-        "count": 6
+        "count": 5
       },
       {
         "tag": "ingredient_callout",
@@ -76,90 +76,42 @@
       }
     ],
     "category_directives": [
-      "Gallery standard: Top tracked listings average 3.0 images. Aim for at least 5 slides mixing studio hero, key ingredients, and usage proof.",
-      "Title pattern: Average length is 94 characters. Front-load high-frequency tokens (vitamin, serum, brightening, minimalist) before mobile truncation around 60–70 chars.",
-      "Description depth: Leaders average 52 words. Include explicit skin/use-case fit, key actives/specs, and a short 'How to use' block.",
-      "Pricing sweet spot: Middle 50% of listings sit between 483 and 636 (median 554), with an average visible discount of 0.0%."
+      "Gallery standard: Top tracked listings average 3.4 images. Aim for at least 5 slides mixing studio hero, key ingredients, and usage proof.",
+      "Title pattern: Average length is 98 characters. Front-load high-frequency tokens (serum, minimalist, brightening, vitamin) before mobile truncation around 60–70 chars.",
+      "Description depth: Leaders average 57 words. Include explicit skin/use-case fit, key actives/specs, and a short 'How to use' block.",
+      "Pricing sweet spot: Middle 50% of listings sit between 474 and 569 (median 509), with an average visible discount of 0.0%."
     ]
   },
   "changes": [
     {
-      "sku_id": "www.flipkart.com-KMTHPTNFZDYV7ZD7",
-      "title": "Minimalist 10% Vitamin C Face Serum for Men & Women| 20ml | Skin Brightening, Glow & UV Damage Repair | Stable Vitamin C Skincare",
-      "change_type": "new_sku",
-      "old_value": null,
-      "new_value": "474 INR",
-      "delta_pct": null
+      "sku_id": "www.flipkart.com-FRNGCHFKNC9RHXHG",
+      "title": "Minimalist 16% Vitamin C & E Face Serum for Men & Women | Brightening",
+      "change_type": "price_drop",
+      "old_value": "599",
+      "new_value": "569",
+      "delta_pct": -5.0
+    },
+    {
+      "sku_id": "www.flipkart.com-FRNGF547M2RCYKXZ",
+      "title": "Minimalist 10% Vitamin C Face Serum for Men & Women | Skin Brightening, Glow & UV Damage Repair | Stable Vitamin C Skincare",
+      "change_type": "price_drop",
+      "old_value": "699",
+      "new_value": "664",
+      "delta_pct": -5.0
     },
     {
       "sku_id": "www.flipkart.com-KMTHKATRHGAQTH8Z",
       "title": "Minimalist 16% Vitamin C Serum With Vitamin E & Ferulic acid for Brightening",
-      "change_type": "new_sku",
-      "old_value": null,
-      "new_value": "349 INR",
-      "delta_pct": null
+      "change_type": "price_drop",
+      "old_value": "349",
+      "new_value": "331",
+      "delta_pct": -5.2
     },
     {
-      "sku_id": "www.flipkart.com-KMTHB4QFD9GU5SBN",
-      "title": "Minimalist Glow & Brightening Skincare Kit| ALA Cleanser + Vitamin C serum + Fluid Sunscreen",
-      "change_type": "new_sku",
-      "old_value": null,
-      "new_value": "509 INR",
-      "delta_pct": null
-    },
-    {
-      "sku_id": "www.flipkart.com-KMTH4Y7GMZZ3VBBN",
-      "title": "Chemist at Play 10% Vitamin C Serum - Face Serum for Women & Men - Brightens & Gives Glow",
-      "change_type": "removed_sku",
-      "old_value": "569 INR",
-      "new_value": null,
-      "delta_pct": null
-    },
-    {
-      "sku_id": "www.flipkart.com-ATAG3SUKZYVPSNYZ",
-      "title": "The Derma Co 10% Vitamin C Face Serum | With Vitamin C, 5% Niacinamide & Hyaluronic Acid | Fades Dark Spots | Reduces Pigmentation | Boosts Collagen | Brightens Skin | Suitable For All Skin Types |",
+      "sku_id": "www.healthkart.com-VRNT-260201",
+      "title": "HealthKart HK Vitals 10% Vitamin C Face Serum,  30 ml  for All Skin Types",
       "change_type": "removed_sku",
       "old_value": "649 INR",
-      "new_value": null,
-      "delta_pct": null
-    },
-    {
-      "sku_id": "www.flipkart.com-FRNHFCJDBTSBZGNF",
-      "title": "Pilgrim 10% Vitamin C Serum For Glowing Face , Skin Brightening & Reduce Dark Spots",
-      "change_type": "removed_sku",
-      "old_value": "231 INR",
-      "new_value": null,
-      "delta_pct": null
-    },
-    {
-      "sku_id": "www.flipkart.com-FRNGMGQ3WXQZGMWA",
-      "title": "Mamaearth Vitamin C Daily Glow Face Serum & Turmeric for Radiant Skin",
-      "change_type": "removed_sku",
-      "old_value": "219 INR",
-      "new_value": null,
-      "delta_pct": null
-    },
-    {
-      "sku_id": "www.flipkart.com-FRNGMV6GJZUFH4UW",
-      "title": "Deconstruct 10% Vitamin C Serum for Brightening With Liposomal Technology | Non-Irritating",
-      "change_type": "removed_sku",
-      "old_value": "297 INR",
-      "new_value": null,
-      "delta_pct": null
-    },
-    {
-      "sku_id": "www.flipkart.com-KMTHBR4FFNZTHXFN",
-      "title": "UNDERATED 10% Vitamin C, 5% Niacinamid Serum Powered with Prickly Pear Extract",
-      "change_type": "removed_sku",
-      "old_value": "228 INR",
-      "new_value": null,
-      "delta_pct": null
-    },
-    {
-      "sku_id": "www.flipkart.com-KMTHFDYMXSURYZHX",
-      "title": "The Derma Co 10% Vitamin C Face Serum for Skin Radiance",
-      "change_type": "removed_sku",
-      "old_value": "464 INR",
       "new_value": null,
       "delta_pct": null
     }
@@ -167,20 +119,20 @@
   "products": [
     {
       "sku_id": "www.flipkart.com-FRNGCHFKNC9RHXHG",
-      "source_store": "Flipkart",
+      "source_store": "Market listing",
       "source_url": "https://www.flipkart.com/minimalist-16-vitamin-c-e-face-serum-men-women-brightening/p/itm0cf402862dbc9",
-      "captured_at": "2026-12-28",
+      "captured_at": "2026-12-31",
       "rank": 1,
       "title": "Minimalist 16% Vitamin C & E Face Serum for Men & Women | Brightening",
       "vendor": "Minimalist",
       "product_type": "",
-      "price": 599.0,
+      "price": 569.0,
       "mrp": null,
       "discount_pct": 0.0,
       "currency": "INR",
       "in_stock": true,
       "rating": 4.2,
-      "review_count": 478,
+      "review_count": 479,
       "extraction_method": "json_ld",
       "description_text": "Buy Minimalist 16% Vitamin C & E Face Serum for Men & Women | Brightening for Rs.599.0 online. Minimalist 16% Vitamin C & E Face Serum for Men & Women | Brightening at best prices with FREE shipping & cash on delivery. Only Genuine Products. 30 Day Replacement Guarantee.",
       "word_count": 49,
@@ -203,26 +155,26 @@
       "directives": {
         "creative": "Solid gallery (5 images). Test adding a side-by-side comparison or texture/scale close-up slide to lift conversion.",
         "title": "Well-structured title (69 chars) covering top category terms.",
-        "description": "Thin copy (49 words vs. 52 avg). Expand with scannable bullets covering benefits, suitability, and usage.",
-        "pricing": "Positioned near category median (+8.1%) with 0.0% visible discount."
+        "description": "Thin copy (49 words vs. 57 avg). Expand with scannable bullets covering benefits, suitability, and usage.",
+        "pricing": "Positioned near category median (+11.8%) with 0.0% visible discount."
       }
     },
     {
       "sku_id": "www.flipkart.com-FRNGF547M2RCYKXZ",
-      "source_store": "Flipkart",
+      "source_store": "Market listing",
       "source_url": "https://www.flipkart.com/minimalist-10-vitamin-c-face-serum-men-women-skin-brightening-glow-uv-damage-repair-stable-skincare/p/itm16b33bb654f74",
-      "captured_at": "2026-12-28",
+      "captured_at": "2026-12-31",
       "rank": 2,
       "title": "Minimalist 10% Vitamin C Face Serum for Men & Women | Skin Brightening, Glow & UV Damage Repair | Stable Vitamin C Skincare",
       "vendor": "Minimalist",
       "product_type": "",
-      "price": 699.0,
+      "price": 664.0,
       "mrp": null,
       "discount_pct": 0.0,
       "currency": "INR",
       "in_stock": true,
       "rating": 4.2,
-      "review_count": 3362,
+      "review_count": 3366,
       "extraction_method": "json_ld",
       "description_text": "Buy Minimalist 10% Vitamin C Face Serum for Men & Women | Skin Brightening, Glow & UV Damage Repair | Stable Vitamin C Skincare for Rs.699.0 online. Minimalist 10% Vitamin C Face Serum for Men & Women | Skin Brightening, Glow & UV Damage Repair | Stable Vitamin C Skincare at best prices with FREE shipping & cash on delivery. Only Genuine Products. 30 Day Replacement Guarantee.",
       "word_count": 67,
@@ -246,14 +198,14 @@
         "creative": "Solid gallery (5 images). Test adding a side-by-side comparison or texture/scale close-up slide to lift conversion.",
         "title": "Long title (123 chars) risks mobile truncation. Move key benefit + size into first 65 chars.",
         "description": "Copy lacks objection-handling signals (e.g., dermatologist tested, sensitive-skin fit, or 'How to use').",
-        "pricing": "Premium tier (+26.2% vs. median). Ensure creatives justify price gap via proof/clinical claims."
+        "pricing": "Premium tier (+30.5% vs. median). Ensure creatives justify price gap via proof/clinical claims."
       }
     },
     {
       "sku_id": "www.flipkart.com-KMTHPTNFZDYV7ZD7",
-      "source_store": "Flipkart",
+      "source_store": "Market listing",
       "source_url": "https://www.flipkart.com/minimalist-10-vitamin-c-face-serum-men-women-20ml-skin-brightening-glow-uv-damage-repair-stable-skincare/p/itmedd3c4f675248",
-      "captured_at": "2026-12-28",
+      "captured_at": "2026-12-31",
       "rank": 3,
       "title": "Minimalist 10% Vitamin C Face Serum for Men & Women| 20ml | Skin Brightening, Glow & UV Damage Repair | Stable Vitamin C Skincare",
       "vendor": "Minimalist",
@@ -264,7 +216,7 @@
       "currency": "INR",
       "in_stock": true,
       "rating": 4.2,
-      "review_count": 3362,
+      "review_count": 3366,
       "extraction_method": "json_ld",
       "description_text": "Buy Minimalist 10% Vitamin C Face Serum for Men & Women| 20ml | Skin Brightening, Glow & UV Damage Repair | Stable Vitamin C Skincare for Rs.575.0 online. Minimalist 10% Vitamin C Face Serum for Men & Women| 20ml | Skin Brightening, Glow & UV Damage Repair | Stable Vitamin C Skincare at best prices with FREE shipping & cash on delivery. Only Genuine Products. 30 Day Replacement Guarantee.",
       "word_count": 69,
@@ -288,25 +240,25 @@
         "creative": "Solid gallery (5 images). Test adding a side-by-side comparison or texture/scale close-up slide to lift conversion.",
         "title": "Long title (129 chars) risks mobile truncation. Move key benefit + size into first 65 chars.",
         "description": "Copy lacks objection-handling signals (e.g., dermatologist tested, sensitive-skin fit, or 'How to use').",
-        "pricing": "Budget tier (-14.4% vs. median). Highlight value-per-ml or bundle upsells to protect margin."
+        "pricing": "Positioned near category median (-6.9%) with 0.0% visible discount."
       }
     },
     {
       "sku_id": "www.flipkart.com-KMTHKATRHGAQTH8Z",
-      "source_store": "Flipkart",
+      "source_store": "Market listing",
       "source_url": "https://www.flipkart.com/minimalist-16-vitamin-c-serum-e-ferulic-acid-brightening/p/itm2b0784083148e",
-      "captured_at": "2026-12-28",
+      "captured_at": "2026-12-31",
       "rank": 4,
       "title": "Minimalist 16% Vitamin C Serum With Vitamin E & Ferulic acid for Brightening",
       "vendor": "Minimalist",
       "product_type": "",
-      "price": 349.0,
+      "price": 331.0,
       "mrp": null,
       "discount_pct": 0.0,
       "currency": "INR",
       "in_stock": true,
       "rating": 4.2,
-      "review_count": 478,
+      "review_count": 479,
       "extraction_method": "json_ld",
       "description_text": "Buy Minimalist 16% Vitamin C Serum With Vitamin E & Ferulic acid for Brightening for Rs.349.0 online. Minimalist 16% Vitamin C Serum With Vitamin E & Ferulic acid for Brightening at best prices with FREE shipping & cash on delivery. Only Genuine Products. 30 Day Replacement Guarantee.",
       "word_count": 47,
@@ -321,17 +273,17 @@
       "is_yours": false,
       "score": 62,
       "directives": {
-        "creative": "Only 1 images vs. 3.0 category avg. Add ingredient/spec callout and usage-step infographics.",
-        "title": "Good length (76 chars), but missing common category keywords: women, men.",
-        "description": "Thin copy (47 words vs. 52 avg). Expand with scannable bullets covering benefits, suitability, and usage.",
-        "pricing": "Budget tier (-37.0% vs. median). Highlight value-per-ml or bundle upsells to protect margin."
+        "creative": "Only 1 images vs. 3.4 category avg. Add ingredient/spec callout and usage-step infographics.",
+        "title": "Good length (76 chars), but missing common category keywords: men, women.",
+        "description": "Thin copy (47 words vs. 57 avg). Expand with scannable bullets covering benefits, suitability, and usage.",
+        "pricing": "Budget tier (-35.0% vs. median). Highlight value-per-ml or bundle upsells to protect margin."
       }
     },
     {
       "sku_id": "www.flipkart.com-KMTHB4QFD9GU5SBN",
-      "source_store": "Flipkart",
+      "source_store": "Market listing",
       "source_url": "https://www.flipkart.com/minimalist-glow-brightening-skincare-kit-ala-cleanser-vitamin-c-serum-fluid-sunscreen/p/itmd3aa3ccc95185",
-      "captured_at": "2026-12-28",
+      "captured_at": "2026-12-31",
       "rank": 5,
       "title": "Minimalist Glow & Brightening Skincare Kit| ALA Cleanser + Vitamin C serum + Fluid Sunscreen",
       "vendor": "Minimalist",
@@ -357,46 +309,10 @@
       "is_yours": false,
       "score": 54,
       "directives": {
-        "creative": "Only 1 images vs. 3.0 category avg. Add ingredient/spec callout and usage-step infographics.",
-        "title": "Good length (92 chars), but missing common category keywords: women, men.",
-        "description": "Thin copy (51 words vs. 52 avg). Expand with scannable bullets covering benefits, suitability, and usage.",
-        "pricing": "Positioned near category median (-8.1%) with 0.0% visible discount."
-      }
-    },
-    {
-      "sku_id": "www.healthkart.com-VRNT-260201",
-      "source_store": "HealthKart",
-      "source_url": "https://www.healthkart.com/sv/healthkart-hk-vitals-10-vitamin-c-face-serum/SP-132973",
-      "captured_at": "2026-12-28",
-      "rank": 6,
-      "title": "HealthKart HK Vitals 10% Vitamin C Face Serum,  30 ml  for All Skin Types",
-      "vendor": "HealthKart",
-      "product_type": "",
-      "price": 649.0,
-      "mrp": null,
-      "discount_pct": 0.0,
-      "currency": "INR",
-      "in_stock": false,
-      "rating": null,
-      "review_count": null,
-      "extraction_method": "json_ld",
-      "description_text": "Buy HealthKart HK Vitals 10% Vitamin C Face Serum, 30 ml for All Skin Types online at Healthkart. Explore this Serum option for Hair Care. Check price, details & availability on Healthkart.",
-      "word_count": 32,
-      "image_count": 1,
-      "image_urls": [
-        "https://img10.hkrtcdn.com/40287/prd_4028649-HealthKart-HK-Vitals-10-Vitamin-C-Serum-30-ml-for-All-Skin-Types_o.jpg"
-      ],
-      "tags": [],
-      "creative_tags": [
-        "studio_hero"
-      ],
-      "is_yours": false,
-      "score": 43,
-      "directives": {
-        "creative": "Only 1 images vs. 3.0 category avg. Add ingredient/spec callout and usage-step infographics.",
-        "title": "Good length (73 chars), but missing common category keywords: brightening, minimalist, women.",
-        "description": "Thin copy (32 words vs. 52 avg). Expand with scannable bullets covering benefits, suitability, and usage.",
-        "pricing": "Premium tier (+17.1% vs. median). Ensure creatives justify price gap via proof/clinical claims."
+        "creative": "Only 1 images vs. 3.4 category avg. Add ingredient/spec callout and usage-step infographics.",
+        "title": "Good length (92 chars), but missing common category keywords: men, women.",
+        "description": "Thin copy (51 words vs. 57 avg). Expand with scannable bullets covering benefits, suitability, and usage.",
+        "pricing": "Positioned near category median (+0.0%) with 0.0% visible discount."
       }
     }
   ],
@@ -420,26 +336,26 @@
       "https://www.healthkart.com/sv/healthkart-hk-vitals-10-vitamin-c-face-serum/SP-132973"
     ],
     "created_at": "2026-12-28T18:23:51.456482+00:00",
-    "updated_at": "2026-12-28T18:23:51.456482+00:00"
+    "updated_at": "2026-12-31T10:04:42.273021+00:00"
   },
   "personalized": {
     "match_confidence": "exact",
     "your_product": {
       "sku_id": "www.flipkart.com-FRNGF547M2RCYKXZ",
-      "source_store": "Flipkart",
+      "source_store": "Market listing",
       "source_url": "https://www.flipkart.com/minimalist-10-vitamin-c-face-serum-men-women-skin-brightening-glow-uv-damage-repair-stable-skincare/p/itm16b33bb654f74",
-      "captured_at": "2026-12-28",
+      "captured_at": "2026-12-31",
       "rank": 2,
       "title": "Minimalist 10% Vitamin C Face Serum for Men & Women | Skin Brightening, Glow & UV Damage Repair | Stable Vitamin C Skincare",
       "vendor": "Minimalist",
       "product_type": "",
-      "price": 699.0,
+      "price": 664.0,
       "mrp": null,
       "discount_pct": 0.0,
       "currency": "INR",
       "in_stock": true,
       "rating": 4.2,
-      "review_count": 3362,
+      "review_count": 3366,
       "extraction_method": "json_ld",
       "description_text": "Buy Minimalist 10% Vitamin C Face Serum for Men & Women | Skin Brightening, Glow & UV Damage Repair | Stable Vitamin C Skincare for Rs.699.0 online. Minimalist 10% Vitamin C Face Serum for Men & Women | Skin Brightening, Glow & UV Damage Repair | Stable Vitamin C Skincare at best prices with FREE shipping & cash on delivery. Only Genuine Products. 30 Day Replacement Guarantee.",
       "word_count": 67,
@@ -463,20 +379,20 @@
         "creative": "Solid gallery (5 images). Test adding a side-by-side comparison or texture/scale close-up slide to lift conversion.",
         "title": "Long title (123 chars) risks mobile truncation. Move key benefit + size into first 65 chars.",
         "description": "Copy lacks objection-handling signals (e.g., dermatologist tested, sensitive-skin fit, or 'How to use').",
-        "pricing": "Premium tier (+26.2% vs. median). Ensure creatives justify price gap via proof/clinical claims."
+        "pricing": "Premium tier (+30.5% vs. median). Ensure creatives justify price gap via proof/clinical claims."
       }
     },
     "rank": 3,
-    "total_competitors": 5,
-    "price_vs_median_pct": 26.2,
+    "total_competitors": 4,
+    "price_vs_median_pct": 30.5,
     "score_gap": 5,
     "missing_keywords": [
       "16%"
     ],
     "priority_actions": [
-      "Your gallery (5 images) beats the 3.0 average; check slide 2–3 readability on mobile.",
+      "Your gallery (5 images) beats the 3.4 average; check slide 2–3 readability on mobile.",
       "Work recurring category keywords into your title's first 65 chars: 16%.",
-      "You are +26.2% above the INR 554 median; back the gap with clinical proof, size clarity, or a bundle."
+      "You are +30.5% above the INR 509 median; back the gap with clinical proof, size clarity, or a bundle."
     ]
   }
 }
