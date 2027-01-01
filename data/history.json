@@ -68,5 +68,15 @@
     "avg_discount_pct": 0.0,
     "avg_image_count": 3.4,
     "changes_count": 4
+  },
+  {
+    "run_date": "2027-01-01",
+    "sku_count": 5,
+    "median_price": 509.0,
+    "p25_price": 474.0,
+    "p75_price": 539.0,
+    "avg_discount_pct": 0.0,
+    "avg_image_count": 3.4,
+    "changes_count": 3
   }
 ]
